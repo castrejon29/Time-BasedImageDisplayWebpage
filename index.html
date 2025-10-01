@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time-Based Image Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        h1 {
+            margin-top: 10px;
+        }
+        img {
+            width: 70%;
+            max-width: 500px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Time-Based Image Display</h1>
+    <p><strong>Name:</strong> Pablo Castrejón</p>
+    <p><strong>Course:</strong> COP4813</p>
+    <p><strong>Major:</strong> COMPUTER SCIENCE</p>
+    <p>Welcome to my webpage! This page changes its image depending on the time of day.</p>
+
+    <!-- Image container -->
+    <img id="timeImage" src="" alt="Time of Day Image">
+
+    <script>
+        // Get current hour from user's device
+        const now = new Date();
+        const hour = now.getHours();
+
+        // Image element
+        const img = document.getElementById("timeImage");
+
+        // Logic for selecting image
+        if (hour >= 6 && hour < 12) {
+            img.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Most_beautiful_sunrise.jpg/1280px-Most_beautiful_sunrise.jpg"; // Morning
+            img.alt = "Morning Sunrise";
+        } else if (hour >= 12 && hour < 18) {
+            img.src = "https://upload.wikimedia.org/wikipedia/commons/f/fb/Childrens_outdoor_play_equipment_in_park.jpg"; // Afternoon
+            img.alt = "Afternoon Sunshine";
+        } else {
+            img.src = "https://upload.wikimedia.org/wikipedia/commons/2/26/City_Lights_at_Night.jpg"; // Evening/Night
+            img.alt = "Night Sky";
+        }
+    </script>
+</body>
+</html>
